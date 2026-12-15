@@ -1,0 +1,27 @@
+# 只跟踪演示源码与手记。生成文件、视频、音频和编辑器目录不进工作树。
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/demo.zsh
+!/Film/
+/Film/*
+!/Film/source/
+/Film/source/*
+!/Film/source/*.hpp
+!/Film/source/*.inc
+!/Film/source/*.metal
+!/Film/source/main.mm
+!/Film/source/build.sh
+!/Film/source/wordmark.py
+/Film/source/impulse.inc
+/Film/source/mechanism_cues.inc
+
+!/.nojekyll
+!/mark.svg
+!/journal.js
+!/journal.css
+!/images/
+/images/*
+!/images/*.png
+!/images/*.jpg

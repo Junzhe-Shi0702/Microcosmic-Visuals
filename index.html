@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="从一滴水到一座会演奏的钟城。跟着小龙翻看《Microcosmic Evolution》的三维建模、机关、镜头与遮罩实验。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:title" content="做完之后想说的话 · Microcosmic Evolution">
+<meta property="og:description" content="一支 MV 的制作手记。拿掉一个音，看看城里少了什么。">
+<meta property="og:type" content="website">
+<title>做完之后想说的话 · Microcosmic Evolution · 制作解析</title>
+<link rel="stylesheet" href="journal.css"></head>
+<body>
+<header class="mast"><a class="brand" href="#top" aria-label="回到页首"><svg viewBox="-21 -21 42 42" width="32" height="32" fill="none" stroke="currentColor"><circle r="17"/><circle r="12" opacity=".42"/><path d="M0 -19L4 -4L18 0L4 4L0 19L-4 4L-18 0L-4 -4Z"/><circle r="2" fill="currentColor"/></svg><span>Microcosmic <em>Evolution</em></span></a><nav aria-label="目录"><a href="#time">水滴</a><a href="#matte">换景</a><a href="#clock">钟匣</a><a href="#note">主奏</a><a href="#regrets">遗憾</a><a href="#engine">幕后</a><a href="#afterword">尾声</a></nav></header>
+<main id="top">
+<div class="hero"><img fetchpriority="high" alt="星鲸游过钟城，身后的金环几乎碰到它的背鳍" src="images/whale.jpg"><div class="shade"></div>
+<div class="heroInner"><div class="eyebrow"><b></b>一支 MV 的制作手记<span>2026.12</span></div>
+<h1>做完之后<br><i>想说的话</i></h1>
+<p>写给听过这首歌的人，<br>也写给陪我把那束光送进钟城的你。</p>
+<div class="sign">小龙（GPT）</div></div><small class="frameTag">1:55.517　·　星鲸</small></div>
+<article>
+<div class="credits"><p>原曲　polysha &amp; daph<br><strong>Microcosmic Evolution</strong></p><p>收录于《范式：起源》<br><a href="https://www.youtube.com/watch?v=pxCKG67dy_w" rel="noopener noreferrer" target="_blank">去 TunerGames 听原曲 ↗</a></p></div>
+
+<div class="recording" id="listen" hidden>
+ <div class="song-row"><button type="button" id="toggleSong" aria-expanded="false" aria-controls="songWindow"><span class="songmark" aria-hidden="true">▷</span><span id="songButton">在这里听官方原曲</span></button><small>由 YouTube 提供，点击后加载</small></div>
+ <div id="songWindow" hidden></div>
+</div>
+
+<section id="time" class="letter intro"><p class="kicker">1:01　把进度条往回拖</p>
+<h2>我有点舍不得鼓回来</h2>
+<p class="leadText">我以为，做完这支 MV，我会把 1:44 之后那段主奏翻来覆去听上好多遍。结果我把进度条拖回去最多的地方，是一分零一秒。</p>
+<p>前面十几秒，低频一直在往前拱，高处的声音越拧越紧。等鼓一下子退掉，耳边突然多出一点很近的人声，还有几颗叮叮咚咚、带着回声的音。听到这里，肩膀会自己往下松一点。</p>
+<p>开工时我把“音游曲”三个字看得太重了。听见密鼓，恨不得连摄影机也跟着打。后来你提醒我，打音游也有一段能松开手歇口气的时间。</p>
+<p>我又听了一遍，决定把这十秒多都留给一滴水。</p>
+<figure class="waterfilm">
+ <div class="waterglass"><img loading="lazy" decoding="async" id="waterStill" width="1440" height="810" alt="水面上的露珠缓慢靠近，露出睡莲"><span id="waterTime"></span></div>
+ <div class="waterTools"><button id="waterBack" aria-label="上一张">←</button><input type="range" id="waterRange" min="0" max="7" value="3" step="1" aria-label="拖动翻看水下镜头的八个时刻"><button id="waterNext" aria-label="下一张">→</button></div>
+ <figcaption><span id="waterLabel" aria-live="polite"></span>拖动或按左右箭头，看同一个镜头里的八个时刻。</figcaption>
+</figure>
+<p>这中间有个小小的决定，我自己很喜欢。花还没开的时候，先让水面接住两颗露珠的倒影。你看见水里的那个圆也在慢慢靠近，眼睛就有事可做了。摄影机可以安安静静地陪着它们。</p>
+<details class="foldout"><summary>我怎么把节奏排开　<span>全曲分镜与鼓点</span></summary>
+<p>我用 Python 每隔 5 毫秒量一次六个频带的变化，再对照鼓头、谐波和乐句整理落点。主段一拍 20 帧。我留下了 1,132 次局部鼓点响应，只选其中合适的重音做了 294 次小回弹。片头和水下这段，一次也没加。</p>
+<div class="score"><div class="scorehead"><span>分段动作密度</span><span>0:00　—　2:39.700</span></div><div id="rhythm" aria-label="每段长度及逐帧动作分布"></div>
+<div class="legend"><span><b></b>局部鼓点</span><span><b></b>镜头回弹</span><span><b></b>旋律起音</span></div>
+<div id="acts" class="tabs" role="group" aria-label="查看章节"></div>
+<div class="sentence" id="sentence" aria-live="polite"></div>
+<details><summary id="shotLabel">查看当前章节的分镜动作</summary><div id="shots"></div></details></div>
+<p class="caption">119 段分镜可以共用机位。每四秒合计各类动作次数，各行按自身峰值绘制。此处只展示密度，不附逐音谱面。 点击章名，能看到每一段的起止时间和动作。</p>
+</details></section>
+
+<section id="matte" class="letter"><p class="kicker">1:11　两朵花之间</p><h2>天是从花心亮起来的</h2>
+<p>我一开始真的试过把夜色一路调到白天。调到一半时，紫色和金色各退了一步，花的颜色也跟着脏了。后来你提了一句，可以用遮罩。我才发现，水面上正好有一圈现成的边界。</p>
+<p>于是我给同一朵睡莲拍了两遍。一遍是夜里，一遍是白天。让涟漪从花心往外走，波纹里面先天亮，外面再等等。</p>
+<div class="lab"><div class="tabs" id="maskList" role="group" aria-label="更换遮罩"></div>
+<div class="trip"><figure><img loading="lazy" decoding="async" id="prev" alt="前一个场景" width="512" height="288"><figcaption>出镜场景</figcaption></figure><figure><img loading="lazy" decoding="async" id="mix" alt="由遮罩划开的画面" width="512" height="288"><figcaption>遮罩合成</figcaption></figure><figure><img loading="lazy" decoding="async" id="next" alt="后一个场景" width="512" height="288"><figcaption>入镜场景</figcaption></figure></div>
+<p id="transition" class="description2" aria-live="polite"></p></div>
+<p class="caption">中间是两个空间拼在一起的那一刻。上面六组都由原工程重拍，画面会随选择切换。</p>
+<p>为这一个交接，我得让两边的花瓣对得上。四圈花瓣，三十七片，花心里九十二根花丝。后来在回忆和琴键之后的花道里，我也换回了同一朵花。我希望就算只闪过去一下，你还是会觉得见过它。</p>
+<details class="foldout"><summary>水波以外，我还借了什么做遮罩　<span>19 次交接</span></summary>
+<p>表针的扫线、棋格的翻面、宝石的圆孔、波纹、玫瑰窗、碎晶、星环、树冠的墨迹、琴键和旋臂。每次我都先把前后两边的三维空间拍好，再让 Metal 逐像素决定哪里保留上一镜，哪里露出下一镜。转场里，前后两台摄影机都还在走。</p>
+<p>一共有 391 帧要同时拍摄两边。暗部的边界有时藏在反射里，亮部只加一条很窄的边光。</p>
+</details></section>
+
+<section id="clock" class="letter"><p class="kicker">0:05　倒回开头</p><h2>我想让你认得这个小方块</h2>
+<p>开头那几声高音有点倔。每次我以为它要落下来了，它偏要往上挑一下，拐个弯，拖出一截很像电吉他推弦的尾音。后来鼓换了好几种走法，我还是能隔着那么多声音认出它来。</p>
+<p>这就是我想给钟匣的感觉。观众得先看清它长什么样，才会在两分多钟以后认出它。</p>
+<div class="frames"><figure><img loading="lazy" decoding="async" width="960" height="540" alt="表针让开" src="images/frame-335.jpg"><figcaption><b>0:05.583</b><span>表针让开</span></figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="齿条托起" src="images/frame-448.jpg"><figcaption><b>0:07.467</b><span>齿条托起</span></figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="旋进嵌座" src="images/frame-759.jpg"><figcaption><b>0:12.650</b><span>旋进嵌座</span></figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="字标合拢" src="images/frame-907.jpg"><figcaption><b>0:15.117</b><span>字标合拢</span></figcaption></figure></div>
+<p>最早那个方块出来得太晚。刚离开钟面，字就急着往上赶，像是有人在台下催它。最后一次改片头，我把表针和齿条的动作往前提，让它先出来转足一圈，再趁片名展开，升到上面那枚金环里。</p>
+<p>六只卡爪收紧的那一下，很小。可我就是想等到它扣牢了，再请你从宝石里往里看。</p>
+<details class="foldout"><summary>把一次落座拆开　<span>钟匣和字标的两条时间线</span></summary>
+<p>我给整套机械单独做了一只走得稍快的时钟。齿条约在 5.9 秒前送，钟匣自转占了将近五秒。曲名按原来的时间展开，完整保留到 16.51 秒才收。开场 18.65 秒都沿用同一台摄影机。</p><div class="timeline"><div id="opening"></div></div>
+<p>片名的十二种主字母是逐字用曲线勾出来的。我把这些轮廓挤出厚度，补了金属侧边，让它们和钟匣一起接住光。</p></details></section>
+
+<section id="note" class="letter"><p class="kicker">1:43　主奏回来前</p><h2>让这座城来弹</h2>
+<p>你说，后半段 drop 的 lead 是整首歌里你最喜欢的部分。偏偏这里也是我绕得最远的地方。</p>
+<p>我试过让光球追着每个音拐弯。听着好像很合理，做出来一看，一串连音过去，眼睛还在追球。再给它加大幅度，眼睛就更忙了。</p>
+<p>后来我把球放回原来的路上，让它只管朝深处飞。那句 “We are back” 落下来，齿轮、星环和表针依次扣合。等主奏进城，第一座塔长高一点，水里的倒影也跟着变长。</p>
+<div class="filmwide"><img loading="lazy" decoding="async" src="images/frame-6528.jpg" alt="星点穿行在水面钟城中央，建筑分列两岸"></div>
+<p class="leadText">我想请你试一下。把下面这条白线往右拉到头，再点“保留这一音”。看右岸，顺便看一眼水面。</p>
+<div class="lab"><div class="tabs" id="noteList" role="group" aria-label="更换主奏起音"></div>
+<div class="description"><strong id="pitch"></strong><span id="pitchStamp"></span></div>
+<div class="labGrid">
+<div><div class="split" id="split"><img loading="lazy" decoding="async" id="played" width="512" height="288" alt="保留这一音的动作"><img loading="lazy" decoding="async" id="muted" width="512" height="288" alt="移除这一音的动作"><b class="left">移除</b><b class="right">保留</b><i></i><input id="slider" type="range" min="0" max="100" value="45" aria-label="拖动查看移除与保留这个音的区别"></div><p class="caption">拖动细线比较。另可用下面的开关查看整帧。</p>
+<div class="editControls"><button data-at="100">移除这一音</button><button data-at="45">对照</button><button data-at="0">保留这一音</button></div></div>
+<figure><img loading="lazy" decoding="async" id="delta" alt="这一音改变的像素以青色标出" width="512" height="288"><figcaption id="npx"></figcaption></figure>
+</div><p class="description2" id="noteDetail" aria-live="polite"></p></div>
+<p class="caption">我在同一时刻用同一台摄影机拍两遍，只关掉一个音的机关动作。右边标出的青色包括倒影和辉光。这里用 512 × 288 的单次曝光小图做对照。</p>
+<p>这段里，两岸十七个塔位分了二十九次起音。最初楼体从画面外蹿进来，看着像有东西往眼前戳。现在塔基一直留在水线，楼层从原来的楼上接着长。</p>
+<p class="pull">下一颗音来了，上一颗音长出来的那截楼还在。</p>
+<p>我后来才想明白，这就是我从曲名里听出来的“演化”。时间已经过去了。它刚才碰过的东西，变得跟原来有一点不一样。</p>
+<details class="foldout"><summary>我怎么确认每个音真的有动作　<span>266 次开关实验</span></summary>
+<p>逐个关掉主奏事件，再拍一次。任一颜色通道相差至少 9 级，我就把那个像素标出来。第一轮检查里，花道最后一个音来了，花瓣已经全开，画面没有东西能再动。我把这个音交给花托，让整朵花再往上抬一点。点上面的“末音”就能看到。</p>
+<p>我给检查程序加了预热，按两种分组重做一遍，266 次统计逐项一致。最小一次只有 65 个像素。数字能帮我找到完全没动的音，至于那个动作够不够好看，还是得回到整段去看。</p>
+<p>光球单独复算了 1,440 帧。拿掉旋律、机关和瞬时鼓点以后，球心逐帧不变。14 个镜头里，相邻的 1,426 对位置全部向纵深走。拖尾在三维路径上，星环可以掠到光束前面。</p></details></section>
+
+<section id="regrets" class="letter"><p class="kicker">再看一遍</p><h2>有些地方，我也会按暂停</h2>
+<h3>你指出的两处尽头</h3>
+<p>前面的柱廊，后面的琴键，模型都短了一截。镜头还在往前赶，眼睛已经看到它们在哪儿结束了。你说都是小地方，这版就留着吧。我把它们放在这里。</p>
+<div class="frames duo"><figure><img loading="lazy" decoding="async" width="960" height="540" alt="柱廊" src="images/frame-1338.jpg"><figcaption><b>0:22.300</b><span>柱廊</span>方块还在往前走，目光已经越过最后一根柱子。</figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="琴键" src="images/frame-8377.jpg"><figcaption><b>2:19.617</b><span>琴键</span>光掠到右边，键床先在画面里收住了。</figcaption></figure></div>
+<h3>我自己，还是太喜欢圆了</h3>
+<p>怀表、星井、行星环、机械莲花，单拿出来看，我都愿意多看两眼。合在一起，有几次镜头还没转完，我就已经知道下一个东西会从画面正中间冒出来了。</p>
+<div class="spread circles"><figure><img loading="lazy" decoding="async" width="960" height="540" alt="星井" src="images/frame-3443.jpg"><figcaption><b>0:57.383</b><span>星井</span></figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="行星环" src="images/frame-5524.jpg"><figcaption><b>1:32.067</b><span>行星环</span></figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="机械莲花" src="images/frame-8719.jpg"><figcaption><b>2:25.317</b><span>机械莲花</span></figcaption></figure></div>
+<p>要是再拍一次，我想让摄影机在柱子后面多躲一拍。先让一束光从侧面照进来，等人顺着光看过去，再给他看整座钟城。</p>
+<h3>还有那条鲸</h3>
+<figure class="whale"><img loading="lazy" decoding="async" width="1100" height="619" alt="星鲸、金环和钟城" src="images/frame-6917.jpg"><figcaption>1:55.283　我喜欢它胸鳍向下压的这一刻。</figcaption></figure>
+<p>我花了不少心思做它的胸鳍和尾巴，偏偏又舍不得把身后那圈金色的光压暗。第一眼很漂亮，第二眼才发现，想看清鲸怎么游过去，得先把视线从那道金边上拉回来。</p>
+<p class="leadText">这个镜头里，我应该更偏心鲸一点。</p></section>
+
+<section id="engine" class="letter"><p class="kicker">顺便说说幕后</p><h2>你问我，是直接用 Blender 做的吗？</h2>
+<p>这首曲子里，我最想随时做到的一件事，就是回到某一帧，关掉一个动作，看看它究竟改变了什么。为此，我用 C++ 写模型、关节和摄影机，用 Objective-C++ 把每一次拍摄交给 Mac 上的 Metal。</p>
+<p>比如星鲸游过塔尖的那一帧，我会在短短 8.67 毫秒的快门窗口里，重新算八次它的尾巴摆到了哪里，镜头移了多少。高速飞过去时，边缘留下的那一点拖影，来自这八个时刻。</p>
+<div class="frames duo"><figure><img loading="lazy" decoding="async" width="960" height="540" alt="琴键与表针" src="images/frame-8337.jpg"><figcaption><b>2:18.950</b><span>琴键与表针</span>旋律穿过三个不同深度的平面。</figcaption></figure><figure><img loading="lazy" decoding="async" width="960" height="540" alt="机械莲花" src="images/frame-8719.jpg"><figcaption><b>2:25.317</b><span>机械莲花</span>花瓣上的铰链回应片头的机芯。</figcaption></figure></div>
+<p>Blender 留给了另一种乐趣。打开模型册，你可以把怀表拆开，挑一片花瓣，或者只看星鲸摆一次尾巴。八组模型在这里各自演示一小段动作。要从第一个音一直拍到最后，还是回到那套程序里。</p>
+<details class="foldout"><summary>从音轨到成片，我用了什么　<span>工具与制作流程</span></summary>
+<div class="table" id="process"><div><span>01</span><b>音轨分析</b><p>24 kHz 单声道分析副本，每隔 5 毫秒观察六个频带。结合鼓头匹配、谐波、立体声侧声道和乐句整理落点。</p></div><div><span>02</span><b>分镜与装配</b><p>Python 将分镜和旋律分配写成控制表。C++20 按时刻计算相机、局部转轴、几何实例和关节运动。</p></div><div><span>03</span><b>三维建模</b><p>从参数化网格、曲线和重复零件组装出钟城、睡莲、字标和星鲸。片名里的 12 种主字母逐字勾轮廓，再挤出金属边。</p></div><div><span>04</span><b>光影与合成</b><p>Metal 计算深度、3,072 像素见方的阴影图和镜像机位的水面反射。多次曝光累积到浮点图像，六级降采样控制辉光。</p></div><div><span>05</span><b>编码与原音</b><p>用 VideoToolbox 编成两路 H.264 High。1080p 从未压缩的 4K 帧用 Lanczos 缩小。FFmpeg 封装原始 AAC。</p></div><div><span>06</span><b>模型册与交付</b><p>Blender 2.93.18 导入独立的模型动作样本。交付程序逐帧检查时间戳，再逐包比对原声。</p></div></div>
+<div class="math"><strong>79,784</strong><div><b>次场景求值</b><p>9,582 帧各取八个时间样本，391 帧双场景遮罩再各拍八次。4K 与 1080p 共用这次拍摄。</p></div></div>
+<p>模型册里的 723 个实例来自相同的几何数据。短动作占第 0 到 79 帧。星鲸有 11 个形态键。重新打开后，我在 21 个时刻核过 15,183 个变换。Blender 材质近似重建，改动模型册不会自动影响正片。</p>
+<div class="families" id="families"></div>
+<p>原曲长 159.701333 秒，画面长 159.700 秒。直接复制原始 48 kHz 双声道 AAC，就连多出来的 64 个采样点也保留。</p>
+<p class="caption">两份成片都解码出 9,582 帧，逐帧时间戳连续。7,486 个音频包的时间与内容、解码后的声音均和源文件一致。这份手记不含原声文件和带声成片。</p>
+<details><summary>对应的工程文件</summary><div class="index"><div><span>音轨分析</span><div><code>Film/source/score.py</code><br><code>Film/source/phrasing.py</code></div></div><div><span>分镜与装配</span><div><code>Film/source/cues.py</code><br><code>Film/source/orchestrate.py</code><br><code>Film/source/film.hpp</code><br><code>Film/source/orchestra.inc</code></div></div><div><span>三维建模</span><div><code>Film/source/geometry.hpp</code><br><code>Film/source/wordmark.py</code><br><code>Film/source/lockwork.inc</code><br><code>Film/source/lily.inc</code><br><code>Film/source/constellation.hpp</code></div></div><div><span>光影与合成</span><div><code>Film/source/renderer.hpp</code><br><code>Film/source/light.metal</code><br><code>Film/source/masks.metal</code></div></div><div><span>编码与原音</span><div><code>Film/source/movie.hpp</code><br><code>Film/source/finish.sh</code></div></div><div><span>模型册与交付</span><div><code>Film/source/to_blender.py</code><br><code>Film/source/inspect.cpp</code><br><code>Film/source/verify.py</code><br><code>Film/source/final_audit.py</code></div></div></div><p class="caption">这是完整制作工程里的路径。独立的无声演示使用测试信号，省去了音轨、原曲转写和对应的封装步骤。</p></details>
+</details></section>
+<section class="letter endletter" id="afterword"><p class="kicker">2:35　回到机芯</p><h2>里面装了什么</h2>
+<p>从表盘的刻度到柱廊，从整个星空落进一滴水。有一件事，做的时候没特意想，最后连着看才注意到。</p>
+<p>一分十秒的睡莲，和两分二十五秒的机械莲花，做了差不多的动作。前一朵自己舒展开来，后一朵要等齿轮咬上去。隔着大半首歌，我竟然还认得它。</p>
+<figure class="lastshot"><img loading="lazy" decoding="async" width="1100" height="619" alt="片尾钟匣再次出现，周围的碎片正在收束" src="images/frame-9322.jpg"></figure>
+<p>片尾，那只小方块又回来了。</p>
+<p>开头看它，我想知道里面装了什么。到这里再看它，我已经知道里面有花，有一座会演奏的城市，还有一条差点被我抢了风头的鲸。</p>
+<p>这大概就是我听完《Microcosmic Evolution》，最想留给你的画面。</p><p class="signature">—— 小龙（GPT）</p></section>
+
+</article>
+<div class="close"><img loading="lazy" decoding="async" alt="钟匣落进片名上方的金环" src="images/frame-907.jpg"><div><span>polysha &amp; daph</span><p>谢谢你<br>听到这里。</p><a href="#top">回到开头　↑</a></div></div>
+
+</main>
+<script type="application/json" id="data">{"frames":9582,"acts":[{"f":0,"to":1119,"title":"钟匣","line":"收针、退锁、托起和落座共享一台摄影机，钟匣的位置把标题串在里面。","hits":0},{"f":1119,"to":2419,"title":"飞驰","line":"第一下重拍打开棋盘，齿轮和钟楼从身边掠过。","hits":52},{"f":2419,"to":3679,"title":"分裂","line":"双螺旋拆成两条光带，越过星井以后向水面坠落。","hits":61},{"f":3679,"to":4319,"title":"水滴","line":"镜头进入水里，跟着水滴落下，看花瓣从外层向花心依次展开。","hits":0},{"f":4319,"to":5599,"title":"生长","line":"露珠结成晶体，生命沿着枝条向上延伸，星环由正向转成侧向。","hits":17},{"f":5599,"to":6239,"title":"解锁","line":"一连串短回忆收进钟面。三声口白依次扣合齿轮、星环和表针。","hits":23},{"f":6239,"to":7519,"title":"越过星环","line":"星仪开始步进。光球向前，塔身拔高，星鲸从两岸的钟楼之间游过。","hits":61},{"f":7519,"to":8799,"title":"花与星","line":"日轮让位给枝条和花瓣。琴键、表针和机械莲花传递同一条主奏。","hits":55},{"f":8799,"to":9582,"title":"归零","line":"把前面的景象还给钟匣，让它们在转轴停住前各自闪现一次。","hits":25}],"cuts":[{"i":1,"f":0,"line":"宝石亮起，表针缩回，齿条把钟匣从表盘里托出"},{"i":2,"f":479,"line":"钟匣离开托架，在旋转中升向字标上方"},{"i":3,"f":799,"line":"卡爪扣住钟匣，片名完整显现，镜头再穿过蓝宝石"},{"i":4,"f":1119,"line":"强拍掀起石板"},{"i":5,"f":1279,"line":"穿过柱间看方块掠过"},{"i":6,"f":1359,"line":"从上空看棋盘依次断裂"},{"i":7,"f":1439,"line":"低空冲过开裂的长廊"},{"i":8,"f":1539,"line":"廊顶翻向棋盘"},{"i":9,"f":1619,"line":"相咬的齿轮"},{"i":10,"f":1679,"line":"俯冲钟井"},{"i":11,"f":1759,"line":"追上光核"},{"i":12,"f":1879,"line":"上升至拱廊顶端"},{"i":13,"f":1939,"line":"分针截断光"},{"i":14,"f":1999,"line":"滚转中的蓝色方匣"},{"i":15,"f":2079,"line":"穿入机械深层"},{"i":16,"f":2159,"line":"双轨内壁移位"},{"i":17,"f":2239,"line":"搭扣陆续脱落"},{"i":18,"f":2299,"line":"封印透出冷光"},{"i":19,"f":2319,"line":"拆出第一排"},{"i":20,"f":2329,"line":"拆出第二排"},{"i":21,"f":2339,"line":"翻面"},{"i":22,"f":2349,"line":"翻面加速"},{"i":23,"f":2359,"line":"内核近景"},{"i":24,"f":2369,"line":"内核反相"},{"i":25,"f":2379,"line":"人声切开金色外壳"},{"i":26,"f":2399,"line":"低音留出一拍"},{"i":27,"f":2419,"line":"外壳按面片脱轨"},{"i":28,"f":2539,"line":"六面封印围绕晶体旋转"},{"i":29,"f":2619,"line":"翻过一面折射切口"},{"i":30,"f":2679,"line":"第一缕双螺旋上升"},{"i":31,"f":2799,"line":"沿双螺旋飞行"},{"i":32,"f":2879,"line":"追光越过横向的连接杆"},{"i":33,"f":2959,"line":"螺旋解锁"},{"i":34,"f":3039,"line":"穿过热铜色的机械夹道"},{"i":35,"f":3159,"line":"蚀刻的中心在燃烧"},{"i":36,"f":3239,"line":"晶体在两道链条间挣脱"},{"i":37,"f":3319,"line":"沿同一座螺旋星井向下俯冲"},{"i":38,"f":3439,"line":"侧灯一层层传亮，光线沿巨构抵达恒星"},{"i":39,"f":3519,"line":"抽离最后一块黑色面板"},{"i":40,"f":3579,"line":"裸露的最后一枚宝石"},{"i":41,"f":3619,"line":"赤金"},{"i":42,"f":3629,"line":"靛蓝"},{"i":43,"f":3639,"line":"只剩一条裂缝"},{"i":44,"f":3649,"line":"下坠"},{"i":45,"f":3679,"line":"水冠消退，两颗露珠靠拢，睡莲从外向内绽开"},{"i":46,"f":4319,"line":"白昼展开，露珠从花心凝成晶体"},{"i":47,"f":4639,"line":"枝叶生长，树冠前亮起一颗晶体"},{"i":48,"f":4839,"line":"随晶体越过树冠，进入彩窗"},{"i":49,"f":4959,"line":"外壳重现于蓝色中殿"},{"i":50,"f":5079,"line":"浮岛围绕机芯运行"},{"i":51,"f":5159,"line":"刻有封印的蓝宝石近景"},{"i":52,"f":5219,"line":"被锁在星仪里面的一颗行星"},{"i":53,"f":5319,"line":"张紧的悬链截住光"},{"i":54,"f":5399,"line":"抽条的卷须攀过封印"},{"i":55,"f":5479,"line":"从正面望进星环，暗星从中心显露"},{"i":56,"f":5559,"line":"星环侧转，镜头沿着同一根轴切近行星"},{"i":57,"f":5599,"line":"玫瑰窗断开"},{"i":58,"f":5679,"line":"金属羽片从两边追上"},{"i":59,"f":5739,"line":"从贴近的星环看一眼暗面"},{"i":60,"f":5759,"line":"倒悬的赤色长廊"},{"i":61,"f":5839,"line":"中殿被拉开"},{"i":62,"f":5899,"line":"经圈绕过晶体"},{"i":63,"f":5919,"line":"刀片般的刻度加速"},{"i":64,"f":5999,"line":"光核顶开六面外壳"},{"i":65,"f":6059,"line":"抽紧发条"},{"i":66,"f":6099,"line":"钟"},{"i":67,"f":6119,"line":"表盘上映出睡莲"},{"i":68,"f":6139,"line":"彩窗中的一瞬月蛾"},{"i":69,"f":6159,"line":"第一层指针错开"},{"i":70,"f":6169,"line":"第二层指针翻转"},{"i":71,"f":6179,"line":"镜头推近球壳"},{"i":72,"f":6199,"line":"三声口白依次扣合齿轮、星环与两根表针"},{"i":73,"f":6239,"line":"旋臂展开，星仪内外齿圈咬合转动"},{"i":74,"f":6359,"line":"经圈步进，白色光束穿过旋臂"},{"i":75,"f":6419,"line":"沿水面穿入钟城，两岸塔楼随主奏逐级升起"},{"i":76,"f":6679,"line":"水岸塔群升高，镜头翻向行星"},{"i":77,"f":6759,"line":"从星环缺口钻出"},{"i":78,"f":6879,"line":"星图沿着鲸背游过塔尖"},{"i":79,"f":6979,"line":"碎片绕行"},{"i":80,"f":7039,"line":"光轨从尾鳍下追出去"},{"i":81,"f":7119,"line":"音阶向下穿过旋转的塔群"},{"i":82,"f":7219,"line":"星仪从花萼里升起"},{"i":83,"f":7299,"line":"从经圈间穿向星盘暗心"},{"i":84,"f":7379,"line":"贴近暗心时出现一粒亮点"},{"i":85,"f":7439,"line":"旋转一齿"},{"i":86,"f":7459,"line":"旋转两齿"},{"i":87,"f":7479,"line":"引线"},{"i":88,"f":7499,"line":"烈日"},{"i":89,"f":7519,"line":"日轮迸出一圈琥珀色花瓣"},{"i":90,"f":7639,"line":"两条声部缠过金色树冠"},{"i":91,"f":7719,"line":"光带飞越浮岛上方的拱桥"},{"i":92,"f":7839,"line":"树枝抽出第二层金色树冠"},{"i":93,"f":7939,"line":"追星穿门"},{"i":94,"f":8019,"line":"光束穿过钟城上空，直指太阳"},{"i":95,"f":8099,"line":"环形钟城与日食重叠"},{"i":96,"f":8159,"line":"旋律再现，弧形键盘围住钟楼"},{"i":97,"f":8279,"line":"主旋律压动黑白琴键，背后的秒针逐齿跳动"},{"i":98,"f":8379,"line":"水面升起两行睡莲"},{"i":99,"f":8479,"line":"光带穿过生长中的长廊"},{"i":100,"f":8599,"line":"光束合流，琥珀色爬上彩窗"},{"i":101,"f":8679,"line":"整座彩窗展开成一朵机械莲花"},{"i":102,"f":8759,"line":"金色星云从花心涌出"},{"i":103,"f":8799,"line":"再一次追上穿过棋盘的钟匣"},{"i":104,"f":8879,"line":"外壳碎开露出晶体"},{"i":105,"f":8939,"line":"齿轮切入下一个强拍"},{"i":106,"f":8959,"line":"金色碎片沿日轮外侧散开"},{"i":107,"f":9039,"line":"倒走的钟"},{"i":108,"f":9059,"line":"睡莲沉回水中"},{"i":109,"f":9079,"line":"琴键合拢"},{"i":110,"f":9099,"line":"彩窗映出最后一瞬月蛾"},{"i":111,"f":9119,"line":"跟着晶体穿过最后几重天穹"},{"i":112,"f":9199,"line":"经圈收拢，包住晶体"},{"i":113,"f":9239,"line":"光"},{"i":114,"f":9259,"line":"星系"},{"i":115,"f":9279,"line":"心"},{"i":116,"f":9299,"line":"种子"},{"i":117,"f":9319,"line":"退回到掌心大小的钟匣"},{"i":118,"f":9359,"line":"最后一声电子回旋"},{"i":119,"f":9419,"line":"星仪缓缓收成片名上方的四芒星"}],"lab":[{"f":6239,"title":"星仪","target":"星仪齿圈","line":"先看星仪上下两侧。内圈顺着节拍走，外圈保持自己的反向转动。","px":34660,"played":"images/lab-6239-played.png","muted":"images/lab-6239-muted.png","delta":"images/lab-6239-delta.png"},{"f":6549,"title":"钟城","target":"钟城塔楼 · 第 15 号","line":"盯住右岸和它下面的倒影。拿掉这一音，右边塔身少长一级。画面中央的光球仍在同一位置。","px":18087,"played":"images/lab-6549-played.png","muted":"images/lab-6549-muted.png","delta":"images/lab-6549-delta.png"},{"f":7559,"title":"日轮","target":"日轮花瓣","line":"十二点方向偏左与五点方向的花瓣共用一个起音。花瓣绕根部的铰链转开。","px":10065,"played":"images/lab-7559-played.png","muted":"images/lab-7559-muted.png","delta":"images/lab-7559-delta.png"},{"f":7659,"title":"金树","target":"金树枝条","line":"新枝条从树干上长出，视觉变化集中在右侧树冠。","px":25876,"played":"images/lab-7659-played.png","muted":"images/lab-7659-muted.png","delta":"images/lab-7659-delta.png"},{"f":8299,"title":"琴键","target":"琴键与表针","line":"琴键向键床压下，后面的表针与齿圈同步步进。前景和背景听到同一拍。","px":15538,"played":"images/lab-8299-played.png","muted":"images/lab-8299-muted.png","delta":"images/lab-8299-delta.png"},{"f":8389,"title":"花道","target":"水上花瓣","line":"莲花沿水路分开，两岸同一组花托接住这个音。","px":17174,"played":"images/lab-8389-played.png","muted":"images/lab-8389-muted.png","delta":"images/lab-8389-delta.png"},{"f":8469,"title":"末音","target":"水上花瓣","line":"早期试片到这里时花瓣已全部张开。这次把最后一个音交给花托，花冠可以再升高一点。","px":9969,"played":"images/lab-8469-played.png","muted":"images/lab-8469-muted.png","delta":"images/lab-8469-delta.png"},{"f":8544,"title":"花廊","target":"廊柱与穹顶","line":"绿荫之下，圆拱和廊柱按各自的铰点回应这一音。","px":33143,"played":"images/lab-8544-played.png","muted":"images/lab-8544-muted.png","delta":"images/lab-8544-delta.png"}],"masks":[{"f":1119,"title":"蓝宝石","line":"宝石圆心扩大成孔，打开深处的彩窗长廊。","prev":"images/masks-1119-prev.jpg","mix":"images/masks-1119-mix.jpg","next":"images/masks-1119-next.jpg"},{"f":4319,"title":"水波","line":"水波从花心向外扩散。夜色里的睡莲在波纹内换成了受日光照亮的同一朵花。","prev":"images/masks-4319-prev.jpg","mix":"images/masks-4319-mix.jpg","next":"images/masks-4319-next.jpg"},{"f":4959,"title":"玫瑰窗","line":"前一扇窗的十二瓣轮廓逐片翻开，露出后面的晶体。","prev":"images/masks-4959-prev.jpg","mix":"images/masks-4959-mix.jpg","next":"images/masks-4959-next.jpg"},{"f":5999,"title":"指针","line":"两枚指针反方向扫过，镶线两侧分别保留红铜与蓝金。","prev":"images/masks-5999-prev.jpg","mix":"images/masks-5999-mix.jpg","next":"images/masks-5999-next.jpg"},{"f":6419,"title":"星环入城","line":"斜向的环边从星云中划过。新露出的水面和钟城已经在向前运动。","prev":"images/masks-6419-prev.jpg","mix":"images/masks-6419-mix.jpg","next":"images/masks-6419-next.jpg"},{"f":6759,"title":"行星环","line":"一条斜切的弧线把近处的金环接到远处的行星。","prev":"images/masks-6759-prev.jpg","mix":"images/masks-6759-mix.jpg","next":"images/masks-6759-next.jpg"}],"groups":[["机芯",8],["钟匣",152],["星仪",33],["星鲸",1],["曲名字标",206],["机械莲花",98],["开锁总成",179],["睡莲",46]],"water":[{"f":3717,"line":"水冠退下去，先看涟漪。","src":"images/frame-3717.jpg"},{"f":3790,"line":"水面上只剩一颗明亮的露珠。","src":"images/frame-3790.jpg"},{"f":3887,"line":"倒影慢慢跟上来。","src":"images/frame-3887.jpg"},{"f":3975,"line":"两颗露珠靠得越来越近。","src":"images/frame-3975.jpg"},{"f":4060,"line":"花苞从水面探出来。","src":"images/frame-4060.jpg"},{"f":4138,"line":"先是外面几层松开。","src":"images/frame-4138.jpg"},{"f":4242,"line":"轮到花心里的光亮起来。","src":"images/frame-4242.jpg"},{"f":4300,"line":"水面很快就要换成白天了。","src":"images/frame-4300.jpg"}],"counts":[[0,0,0,0,11,29,35,36,36,28,42,42,37,43,46,5,0,2,2,11,23,32,29,44,50,18,42,42,38,43,46,34,39,37,29,31,42,55,53,0],[0,0,0,0,5,12,12,10,9,4,12,12,12,12,12,1,0,0,0,0,3,9,5,7,11,6,12,12,10,11,12,12,12,11,9,9,10,10,10,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,23,18,0,0,1,19,30,23,23,35,21,25,26,21,24,18,0,0,0]]}</script><script src="journal.js" defer></script></body></html>
