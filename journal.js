@@ -78,27 +78,28 @@ waterAt(3);
 
 // 仅在访客主动打开时加载原发布者的完整播放器，不读取或代理媒体。
 (() => {
- const host = document.getElementById("listen"), toggle = document.getElementById("toggleSong"),
+ const host = document.getElementById("songPanel"), toggle = document.getElementById("toggleSong"),
        box = document.getElementById("songWindow"), title = document.getElementById("songButton");
  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+ const closedTitle = title.textContent;
  host.hidden = false;
  toggle.addEventListener("click", () => {
    const open = toggle.getAttribute("aria-expanded") !== "true";
    toggle.setAttribute("aria-expanded", String(open));
-   title.textContent = open ? "收起播放器" : "在这里听官方原曲";
+   title.textContent = open ? "收起 B 站播放器" : closedTitle;
    toggle.firstElementChild.textContent = open ? "×" : "▷";
    box.hidden = !open;
    box.replaceChildren();
    if (!open) return;
    const player = document.createElement("iframe");
-   player.title = "TunerGames 官方发布 · polysha & daph — Microcosmic Evolution";
+   player.title = "B 站官方原曲 · polysha & daph — Microcosmic Evolution";
    player.referrerPolicy = "strict-origin-when-cross-origin";
    player.allow = "encrypted-media; picture-in-picture; fullscreen";
    player.allowFullscreen = true;
-   player.src = "https://www.youtube-nocookie.com/embed/pxCKG67dy_w?playsinline=1";
+   player.src = "https://player.bilibili.com/player.html?bvid=BV17NCozEEMp&p=1&autoplay=0&danmaku=0&poster=1";
    const tip = document.createElement("p");
    tip.className = "songHint";
-   tip.textContent = "这里播放 TunerGames 的原版视频。若无法嵌入，可从上方的原曲链接前往官方页面。";
+   tip.textContent = "如果播放器无法加载，可用上方的 B 站或 YouTube 链接收听。";
    box.append(player, tip);
  });
 })();

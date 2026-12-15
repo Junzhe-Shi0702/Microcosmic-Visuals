@@ -6,7 +6,9 @@
 
 这是我和小龙（GPT）为 polysha & daph 的《Microcosmic Evolution》做的三维视觉实验。水面上的两颗露珠先合在一起，镜头再慢慢交给睡莲。等后半段的主奏回来，城市里原有的塔楼、齿圈和琴键开始接力。
 
-**[读交互手记《做完之后想说的话》](https://junzhe-shi0702.github.io/Microcosmic-Visuals/)**　[去 TunerGames 听原曲](https://www.youtube.com/watch?v=pxCKG67dy_w)　[制作统计](#制作统计)　[LICENSE](LICENSE)
+**[读交互手记《做完之后想说的话》](https://junzhe-shi0702.github.io/Microcosmic-Visuals/)**　[制作统计](#制作统计)　[LICENSE](LICENSE)
+
+TunerGames 官方原曲　[B 站 ↗](https://www.bilibili.com/video/BV17NCozEEMp/)　[YouTube ↗](https://www.youtube.com/watch?v=pxCKG67dy_w)
 
 在手记里可以翻看八个水下时刻，拆开六组转场，也可以关掉一个音，看看塔楼和它在水里的倒影一起少了多少。最喜欢的是钟城那一组。
 
@@ -14,7 +16,7 @@
 | --- | --- | --- |
 | ![波纹切换到白天](images/masks-4319-mix.jpg) | ![从塔基上升起的楼层](images/lab-6549-played.png) | ![机械莲花绽开](images/frame-8719.jpg) |
 
-这里提供原创视觉源码和无声示例。测试信号等间隔触发机关，运行时无需原曲。手记只在点击后加载 TunerGames 的官方 YouTube 播放器。仓库不含原声、原曲转写、官方视频和带声 MV。
+这里提供原创视觉源码和无声示例。测试信号等间隔触发机关，运行时无需原曲。[手记里的播放器](https://junzhe-shi0702.github.io/Microcosmic-Visuals/#listen)只在点击展开后加载 B 站官方原曲。YouTube 链接在新窗口打开。仓库不含原声、原曲转写、官方视频文件或带声 MV。
 
 在线版可直接阅读。离线时把仓库里的 `index.html`、`journal.css`、`journal.js`、`mark.svg` 和 `images` 保持在同一目录，双击 `index.html` 即可翻阅。离线版不加载播放器。
 

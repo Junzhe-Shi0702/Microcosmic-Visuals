@@ -90,16 +90,33 @@ details{font-size:16px;border-top:1px solid var(--line);padding:14px 0 0;margin:
 @media(max-width:365px){.mast .brand{display:none}nav{margin:auto}}
 
 
-.recording{max-width:850px;margin:0 auto;border-bottom:1px solid var(--line);padding:14px 1%}
+#listen .credits{padding:22px 1%;gap:12px}
+#listen .credits p{margin:0;line-height:2}
+.song-links{display:inline-flex;align-items:center;gap:18px}
+.song-links a{display:inline-block;white-space:nowrap;text-decoration-color:#e9bd7e66}
+.song-links a:is(:hover,:focus-visible){color:var(--blue)}
+.recording{max-width:850px;margin:0 auto;border-bottom:1px solid var(--line);padding:13px 1%}
 .recording[hidden],#songWindow[hidden]{display:none}
 .song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.song-row button{display:inline-flex;align-items:center;gap:12px;background:none;color:var(--gold);padding:4px 0;font-size:15px;cursor:pointer;border:0}
+.song-row button{display:inline-flex;align-items:center;gap:12px;background:none;color:var(--gold);min-height:44px;padding:4px 0;font-size:15px;cursor:pointer;border:0}
 .songmark{display:inline-grid;place-items:center;width:32px;height:32px;line-height:1;border-radius:50%;border:1px solid #d3b28899;padding-left:1px}
 .song-row button:hover .songmark,.song-row button:focus-visible .songmark{background:#e8bf8624}
 .song-row small,.songHint{color:#aeb9ce;font-size:13px;line-height:1.7}
-#songWindow iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:216px;border:none;background:#07090d;margin:18px auto 10px}
+#songWindow iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:none;background:#07090d;margin:14px auto 10px}
 #songWindow .songHint{margin:9px auto 6px;font:400 13px/1.7 system-ui,sans-serif}
-@media(max-width:520px){.song-row{gap:5px}.song-row small{font-size:11px}.recording{padding:12px 0}.song-row button{font-size:14px;gap:7px}.songmark{width:27px;height:27px}}
+@media(max-width:580px){
+ #listen .credits{padding:18px 0;gap:6px}
+ #listen .credits a{font-size:13px;white-space:nowrap}
+ .song-links{gap:12px}
+ .song-row{gap:5px}.song-row small{font-size:12px}.recording{padding:10px 0}
+ .song-row button{font-size:14px;gap:7px}.songmark{width:27px;height:27px}
+}
+@media(max-width:380px){
+ #listen .credits{grid-template-columns:1fr}
+ #listen .credits p:last-child{text-align:left}
+ #listen .credits strong{font-size:17px}
+ .song-row small{font-size:11px}
+}
 body{overflow-wrap:break-word}img{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{animation-duration:0s!important;transition-duration:0s!important}}
 
