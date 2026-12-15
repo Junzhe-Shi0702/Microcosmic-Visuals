@@ -102,3 +102,134 @@ details{font-size:16px;border-top:1px solid var(--line);padding:14px 0 0;margin:
 @media(max-width:520px){.song-row{gap:5px}.song-row small{font-size:11px}.recording{padding:12px 0}.song-row button{font-size:14px;gap:7px}.songmark{width:27px;height:27px}}
 body{overflow-wrap:break-word}img{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{animation-duration:0s!important;transition-duration:0s!important}}
+
+/* 手记里的终渲时钟、章表和首发统计 */
+#stats{font-variant-numeric:tabular-nums}
+#stats strong{font-weight:550;color:#f5deb2}
+#stats h3,#stats details{scroll-margin-top:16px}
+#stats>h3{font-family:var(--serif);margin-top:88px;font-size:clamp(26px,3.25vw,40px)}
+.costStory,.phaseBook,#stats details.ledger{width:min(100%,900px);max-width:none;margin-inline:auto}
+.costStory{margin-block:42px 36px;padding:26px 32px 24px;position:relative;border:1px solid #384051;border-radius:3px;background:linear-gradient(122deg,#151d2cc9,#090e18 73%)}
+.costStory figcaption,.costHead,.phaseTop,.jumpTime,.tokenPair{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.costStory figcaption{font-size:14px;color:#c7cfdd;letter-spacing:.06em;margin:0 0 18px;padding:0}
+.costStory figcaption>span{color:var(--muted);font-size:12px}
+.costHead{padding-bottom:8px;border-top:1px solid #3e4758;padding-top:19px}
+.costHead>div:first-child{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.5}
+#stats .costHead strong{font:500 23px/1.5 var(--serif);color:#f0ede5}
+#costStamp,.costRule,.costAxis,.costAvg,#costFrames,.phaseBook b{font:400 13px/1.5 var(--mono);color:var(--muted)}
+#costValue{font:400 clamp(40px,5vw,64px)/1.1 Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.costHead>div+div{color:#d9b574;font-size:15px;white-space:nowrap}
+.costGrid{padding:14px 10px 45px 33px}
+.costPlot{height:clamp(160px,21vw,227px);border-bottom:1px solid #506079;position:relative;isolation:isolate}
+.costPlot svg{display:block;position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.costRule,.costAvg{position:absolute;left:0;right:0;border-top:1px solid #323d50;height:0;font-size:12px}
+.costRule span{position:absolute;top:0;right:calc(100% + 11px);transform:translateY(-50%)}
+.c60{bottom:85.71429%}.c40{bottom:57.14286%}.c20{bottom:28.57143%}
+.costAvg{top:55.72%;border-color:#92e2eb8f;border-top-style:dashed;pointer-events:none}
+.costAvg span{display:none}
+.costAxis{position:absolute;left:0;right:0;top:calc(100% + 7px);display:flex;justify-content:space-between;font-size:12px}
+.costAxis span:nth-child(2),.costAxis span:nth-child(3),.costAxis span:nth-child(4){position:absolute;transform:translateX(-50%)}
+.costAxis span:nth-child(2){left:25.31646%}.costAxis span:nth-child(3){left:50.63291%}.costAxis span:nth-child(4){left:75.94937%}
+.costNeedle,.costBall{position:absolute;top:0;bottom:0;left:var(--at);width:1px;background:#f9d79f99;pointer-events:none}
+.costBall{top:var(--y);width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#fff4d1;box-shadow:0 0 0 5px #fac47533,0 0 12px #f8c46a99}
+#costPick{position:absolute;top:0;left:-10px;width:calc(100% + 20px);height:100%;margin:0;padding:0;border:none;appearance:none;-webkit-appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#costPick::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:24px}
+#costPick::-moz-range-thumb{width:20px;height:24px;border:0}
+.costPlot:focus-within{outline:2px solid var(--blue);outline-offset:6px}
+.jumpTime{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.jumpTime button{border-radius:30px;padding:7px 15px;border:1px solid #495469;background:#0c111b;color:#cfd6e4;font:400 14px/1.5 var(--font)}
+.jumpTime button:hover{border-color:var(--gold);color:var(--gold)}
+.jumpTime button[aria-pressed="true"]{background:#f0d2a1;border-color:#f0d2a1;color:#18120d}
+#plotHelp,#stats .dataNote,#stats .tokenLine{font:400 14px/1.9 var(--font);color:#acb8cb;margin-top:14px;margin-bottom:0}
+#plotHelp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px}
+#stats details.ledger{padding:0;margin-top:0;border-color:#364458}
+#stats p+details.ledger,#stats .phaseBook+details.ledger{margin-top:36px}
+#stats details.ledger[open]{padding-bottom:26px}
+#stats details.ledger summary{padding:19px 1px;color:#f0d6af;font-size:17px;letter-spacing:.03em}
+#stats .ledger small{float:right;color:var(--muted);font-size:14px;letter-spacing:0;margin-left:12px}
+#stats .ledger summary:hover,#stats .ledger[open] small{color:#96dce5}
+.logtable{width:100%;overflow-x:auto;margin-top:15px;scrollbar-width:thin;scrollbar-color:#546078 transparent}
+#stats table{font:400 15px/1.8 var(--font);font-variant-numeric:tabular-nums}
+#stats .logtable th,#stats .logtable td{padding:10px 11px;border-bottom:1px solid #293343}
+#stats .logtable th{color:#bdc5d0}#stats .logtable td{color:#e3e5ea}
+#stats .logtable thead{background:#151c28}
+#stats .logtable tfoot th,#stats .logtable tfoot td{font-weight:600;color:#f2cd91}
+#stats .logtable th:first-child,#stats .logtable th:nth-child(3):not(:last-child){text-align:left}
+#stats .logtable th{vertical-align:top}
+#stats .logtable.descriptive td{white-space:normal;text-align:left}
+#stats .descriptive th:first-child{width:17%;min-width:7.8em}
+#stats .byNumber table:is([aria-label*="机关的"],[aria-label*="实例分布"]) :is(td,th):nth-child(3){text-align:left;padding-left:3em}
+#stats .byNumber table:not([aria-label*="机关的"]):not([aria-label*="实例分布"]) thead th:not(:first-child){text-align:right}
+#stats .byNumber tr :first-child{position:sticky;left:0;background:var(--ink);box-shadow:1px 0 #273244}
+#stats .byNumber thead :first-child{background:#151c28}
+#stats .ledger summary+.logtable{margin-top:0}
+#stats .ledger .dataNote{color:#a8b6ca}
+#stats .tokenLine{margin:12px 0}
+.phaseBook{margin-block:33px 0}
+.tokenPair{padding:26px 0 12px;gap:6%;border-top:1px solid #374255;justify-content:flex-start}
+.tokenPair>div{display:flex;flex-direction:column;gap:9px;flex:1}
+.tokenPair span{font-size:15px;color:#c7cfdc}
+#stats .tokenPair strong{font:400 clamp(32px,5.25vw,58px)/1.1 Georgia,serif;letter-spacing:-.03em;color:var(--gold)}
+#stats .tokenPair>div+div strong{color:var(--blue)}
+.phaseTop{margin-top:34px;border-top:1px solid #374255;padding-top:22px}
+.phaseTop h4{font-size:18px;font-weight:500;letter-spacing:.04em;margin:0}
+.phaseTop .jumpTime button{font-size:13px;padding:6px 12px}
+.phaseTop .jumpTime button[data-scale=net][aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#stages{list-style:none;margin:22px 0 0;padding:0;--bar:var(--blue)}
+#stages.inclusive{--bar:var(--gold)}
+#stages li{display:grid;grid-template-columns:10em 1fr 8em;align-items:center;gap:12px;padding:7px 0;font-size:15px;line-height:1.7;color:#d8e0e9}
+#stages b{font-size:14px;text-align:right;color:#d5deea}
+.tallyBand{display:block;height:7px;background:#222e3f}
+.tallyBand i{display:block;background:var(--bar);height:100%;transition:width .24s ease}
+#stats .licenseOnly{max-width:900px;margin:30px auto 0;color:var(--gold);font:14px/1.5 var(--mono);letter-spacing:.12em;text-align:right}
+@media(max-width:1050px){.mast nav{gap:1.8vw}.brand{font-size:16px}}
+@media(max-width:780px){
+ #stats .ledger summary{letter-spacing:0;font-size:16px}
+ #stats .logtable table{font-size:14px}
+ #stats .ledger small{font-size:13px}
+ #stats .logtable th,#stats .logtable td{padding:9px 8px}
+ #stats .byNumber table:is([aria-label*="机关的"],[aria-label*="实例分布"]) :is(td,th):nth-child(3){padding-left:12px}
+ #stats .descriptive th:first-child{min-width:6.8em}
+ #stats .byNumber.overflowTable::after{content:"表格可左右滑动";display:block;position:sticky;left:0;font-size:12px;color:var(--muted);padding:6px 0}
+ .costStory{padding:20px}.costGrid{padding-left:29px}.phaseTop{gap:10px}
+ #stages li{grid-template-columns:9em 1fr 6.8em;gap:8px}
+}
+@media(max-width:580px){
+ .mast nav{gap:clamp(7px,2.3vw,13px)}
+ #stats>h3{margin-top:60px}
+ .costStory{margin-block:27px;padding:18px 13px}.costGrid{padding-left:24px;padding-right:11px}
+ #stats .costHead strong{font-size:17px}#costStamp,.costRule,.costAxis,.costAvg{font-size:11px}
+ .costRule span{right:calc(100% + 6px)}
+ .costHead{gap:8px;padding-top:14px}
+ #costValue{font-size:35px}
+ .costHead>div+div{font-size:13px}
+ .jumpTime{gap:5px}.jumpTime button{font-size:13px;padding:7px 11px}
+ #plotHelp,#stats .dataNote,#stats .tokenLine{font-size:13px}
+ #stats .ledger small{display:block;float:none;margin-left:19px;margin-top:2px}
+ #stats .ledger summary{padding:14px 0}
+ #stats .descriptive th:first-child{min-width:5.3em;width:25%;white-space:normal}
+ #stats .descriptive tbody th{color:var(--gold)}
+ .tokenPair{gap:3%}.tokenPair span{font-size:13px}
+ #stats .tokenPair strong{font-size:clamp(23px,7.1vw,33px)}
+ .phaseTop{align-items:flex-start;flex-wrap:wrap}.phaseTop h4{font-size:16px}
+ .phaseTop .jumpTime{gap:5px}.phaseTop .jumpTime button{padding:4px 9px}
+ #stages li{grid-template-columns:1fr auto;font-size:14px;row-gap:4px;padding:6px 0}
+ #stages li span:nth-child(2){grid-row:2;grid-column:1/-1}#stages b{font-size:13px}
+ .tallyBand{height:5px}
+}
+#stats .descriptive thead th{text-align:left}
+#stats .costStory figcaption>span{color:var(--blue);letter-spacing:0}
+#stats .costStory figcaption>span::before{content:"";display:inline-block;width:18px;border-top:1px dashed var(--blue);vertical-align:middle;margin-right:6px}
+#stats .ledger summary{display:list-item}
+@media(max-width:580px){
+ .costStory .jumpTime button{flex:1 1 27%;padding:8px 3px}
+ .costStory figcaption{font-size:13px;gap:5px}
+ #stats .costStory figcaption>span{font-size:11px}
+ #stats .costStory figcaption>span::before{width:11px;margin-right:4px}
+ .costHead>div:first-child{min-width:0}
+ .costHead #costStamp{white-space:nowrap}
+ .costGrid{padding-bottom:38px}
+ #stats .byNumber tr :first-child{z-index:1}
+}
+@media(max-width:365px){.costStory figcaption{flex-wrap:wrap}.costHead #costValue{font-size:31px}#stats .costHead strong{font-size:15px}.mast nav{gap:clamp(7px,2.2vw,10px);font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.tallyBand i{transition:none}}

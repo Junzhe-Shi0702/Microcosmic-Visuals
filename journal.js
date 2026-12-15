@@ -102,3 +102,57 @@ waterAt(3);
    box.append(player, tip);
  });
 })();
+
+// 终渲日志中相邻两个进度点相差 60 帧。首帧及末段不完整的一秒不画进曲线。
+(() => {
+ const samples = JSON.parse(document.getElementById('timeSamples').textContent);
+ const slider = document.getElementById('costPick');
+ const plot = slider.closest('.costPlot');
+ const jumpers = document.querySelectorAll('#stats [data-pick]');
+ const formatFrame = n => n.toLocaleString('en-US');
+ const minute = v => Math.floor(v / 60) + ':' + String(v % 60).padStart(2,'0');
+ const chapter = f => page.acts.find(a => a.f <= f && f < a.to).title;
+ function showSec(n) {
+   n = Math.min(samples.length - 1, Math.max(0, Math.round(n)));
+   const from = n*60 + 1, end = (n+1)*60;
+   const label = [...new Set([chapter(from),chapter(end)])].join(' → ');
+   const span = minute(n) + ' – ' + minute(n + 1);
+   const number = samples[n].toFixed(2);
+   slider.value = n;
+   slider.setAttribute('aria-valuetext', span + '，' + label + '，耗时 ' + number + ' 秒');
+   document.getElementById('costStamp').textContent = span;
+   document.getElementById('costValue').textContent = number;
+   document.getElementById('costFrames').textContent = '帧号 ' + formatFrame(from) + '–' + formatFrame(end);
+   document.getElementById('costAct').textContent = label;
+   plot.style.setProperty('--at', (100*n/(samples.length-1)) + '%');
+   plot.style.setProperty('--y', (100 - samples[n]*100/70) + '%');
+   jumpers.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.pick) === n)));
+ }
+ slider.addEventListener('input', () => showSec(Number(slider.value)));
+ jumpers.forEach(b => b.addEventListener('click', () => showSec(Number(b.dataset.pick))));
+ showSec(Number(slider.value));
+ const toggle = document.querySelectorAll('#stats [data-scale]');
+ const graph = document.getElementById('stages');
+ function displayAmounts(mode) {
+   const rows = Array.from(graph.children);
+   const peak = Math.max(...rows.map(row => Number(row.dataset[mode])));
+   graph.classList.toggle('inclusive',mode === 'gross');
+   toggle.forEach(b => b.setAttribute('aria-pressed',String(mode === b.dataset.scale)));
+   rows.forEach(row => {
+     const value = Number(row.dataset[mode]);
+     row.querySelector('i').style.width = (value * 100 / peak) + '%';
+     row.querySelector('b').textContent = formatFrame(value);
+   });
+   document.getElementById('stageCaption').textContent = (mode === 'net' ? '各段取未缓存输入加输出。' : '各段取全部输入加输出，缓存只计一次。') + '条长按本口径用量最多的阶段计算。';
+ }
+ toggle.forEach(b => b.addEventListener('click',() => displayAmounts(b.dataset.scale)));
+ displayAmounts('net');
+ function markScrollable() {
+  document.querySelectorAll('#stats .byNumber').forEach(box=>{
+    box.classList.toggle('overflowTable', box.scrollWidth > box.clientWidth + 1);
+  });
+ }
+ document.querySelectorAll('#stats details').forEach(el=>el.addEventListener('toggle',markScrollable));
+ window.addEventListener('resize',markScrollable);
+ markScrollable();
+})();

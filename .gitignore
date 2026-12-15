@@ -25,3 +25,4 @@
 /images/*
 !/images/*.png
 !/images/*.jpg
+!/LICENSE
