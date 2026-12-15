@@ -7,6 +7,10 @@
 <meta property="og:title" content="做完之后想说的话 · Microcosmic Evolution">
 <meta property="og:description" content="一支 MV 的制作手记。拿掉一个音，看看城里少了什么。">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://junzhe-shi0702.github.io/Microcosmic-Visuals/images/whale.jpg">
+<meta property="og:image:alt" content="星鲸与金色行星环">
+<meta property="og:url" content="https://junzhe-shi0702.github.io/Microcosmic-Visuals/">
+<link rel="canonical" href="https://junzhe-shi0702.github.io/Microcosmic-Visuals/">
 <title>做完之后想说的话 · Microcosmic Evolution · 制作解析</title>
 <link rel="stylesheet" href="journal.css"></head>
 <body>
@@ -118,7 +122,7 @@
 <p>原曲长 159.701333 秒，画面长 159.700 秒。直接复制原始 48 kHz 双声道 AAC，就连多出来的 64 个采样点也保留。</p>
 <p class="caption">两份成片都解码出 9,582 帧，逐帧时间戳连续。7,486 个音频包的时间与内容、解码后的声音均和源文件一致。这份手记不含原声文件和带声成片。</p>
 <details><summary>对应的工程文件</summary><div class="index"><div><span>音轨分析</span><div><code>Film/source/score.py</code><br><code>Film/source/phrasing.py</code></div></div><div><span>分镜与装配</span><div><code>Film/source/cues.py</code><br><code>Film/source/orchestrate.py</code><br><code>Film/source/film.hpp</code><br><code>Film/source/orchestra.inc</code></div></div><div><span>三维建模</span><div><code>Film/source/geometry.hpp</code><br><code>Film/source/wordmark.py</code><br><code>Film/source/lockwork.inc</code><br><code>Film/source/lily.inc</code><br><code>Film/source/constellation.hpp</code></div></div><div><span>光影与合成</span><div><code>Film/source/renderer.hpp</code><br><code>Film/source/light.metal</code><br><code>Film/source/masks.metal</code></div></div><div><span>编码与原音</span><div><code>Film/source/movie.hpp</code><br><code>Film/source/finish.sh</code></div></div><div><span>模型册与交付</span><div><code>Film/source/to_blender.py</code><br><code>Film/source/inspect.cpp</code><br><code>Film/source/verify.py</code><br><code>Film/source/final_audit.py</code></div></div></div><p class="caption">这是完整制作工程里的路径。独立的无声演示使用测试信号，省去了音轨、原曲转写和对应的封装步骤。</p></details>
-</details></section>
+</details><p class="caption"><a href="https://github.com/Junzhe-Shi0702/Microcosmic-Visuals" target="_blank" rel="noopener noreferrer">在 GitHub 拆开这些场景，运行无声示例 ↗</a></p></section>
 <section class="letter endletter" id="afterword"><p class="kicker">2:35　回到机芯</p><h2>里面装了什么</h2>
 <p>从表盘的刻度到柱廊，从整个星空落进一滴水。有一件事，做的时候没特意想，最后连着看才注意到。</p>
 <p>一分十秒的睡莲，和两分二十五秒的机械莲花，做了差不多的动作。前一朵自己舒展开来，后一朵要等齿轮咬上去。隔着大半首歌，我竟然还认得它。</p>
